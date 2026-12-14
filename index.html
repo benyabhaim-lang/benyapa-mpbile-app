@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/723-D-01/Desktop/MobileApp/index.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>PixelQuest Mobile App - Pixel UI Theme</title>
+
+  <!-- Google Fonts: Pixel & Thai Prompt/Kanit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+
+  <!-- Pixel UI Style Sheets -->
+  <link rel="stylesheet" href="./index_files/pixel-base.css">
+  <link rel="stylesheet" href="./index_files/pixel-components.css">
+  <link rel="stylesheet" href="./index_files/responsive.css">
+</head>
+<body>
+
+  <!-- Desktop Wrapper & Simulator Shell -->
+  <div class="desktop-wrapper">
+
+    <!-- Desktop Controller Bar (Visible on PC / Tablet) -->
+    <div class="desktop-controller-bar">
+      <div class="controller-title">
+        <span class="pulse-dot"></span>
+        <span>PIXEL MOBILE APP SIMULATOR</span>
+      </div>
+      <div class="controller-actions">
+        <button id="toggleSoundBtn" class="pixel-btn pixel-btn-dark pixel-btn-sm">🔊 SFX: ON</button>
+        <button id="toggleFrameBtn" class="pixel-btn pixel-btn-purple pixel-btn-sm">
+          🖥️ เต็มจอ Desktop
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Device Container -->
+    <div id="mobileDeviceShell" class="mobile-device-shell">
+
+      <!-- Mobile Top Status Bar -->
+      <header class="mobile-status-bar">
+        <span class="status-time" id="statusBarClock">13:12</span>
+        <div class="status-icons">
+          <span>5G</span>
+          <span>⚡</span>
+          <div class="status-battery">
+            <div class="status-battery-fill"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- App Header -->
+      <nav class="app-header">
+        <div class="header-brand">
+          <div class="header-logo-icon">🎮</div>
+          <div class="header-title-box">
+            <h1>PIXEL QUEST</h1>
+            <p>MOBILE WORKSPACE</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="pixel-badge badge-orange" id="headerModeBadge">DEMO MODE</span>
+        </div>
+      </nav>
+
+      <!-- Toast Container (In-App Notifications) -->
+      <div id="toastContainer" class="pixel-toast-container"></div>
+
+      <!-- Main Scrollable Viewport -->
+      <main class="app-main-viewport">
+
+        <!-- ==========================================
+             VIEW 1: HOME / DASHBOARD
+             ========================================== -->
+        <section id="view-home" class="view-section active-view">
+          
+          <!-- Player / User Header Card -->
+          <div class="pixel-card pixel-card-glow-purple">
+            <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px;">
+              <div style="width: 50px; height: 50px; background: #261c47; border: 3px solid var(--purple-light); box-shadow: 2px 2px 0 #000; display: flex; align-items: center; justify-content: center; font-size: 26px;">
+                🦊
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <h2 style="font-family: var(--font-pixel); font-size: 11px; color: var(--orange-light);" id="dashUserName">เบญญาภา (Benyabha)</h2>
+                  <span class="pixel-badge badge-purple" id="dashCoinsText">480 G</span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted);" id="dashUserRole">LVL 18 • Lead Frontend Designer</div>
+              </div>
+            </div>
+
+            <!-- EXP Progress Meter -->
+            <div class="pixel-meter-box">
+              <div class="pixel-meter-header">
+                <span>EXP PROGRESS</span>
+                <span id="dashXpText">1840 / 2500 XP</span>
+              </div>
+              <div class="pixel-meter-bar">
+                <div class="pixel-meter-fill purple-meter" id="dashXpFill" style="width: 74%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+            <button class="pixel-btn pixel-btn-orange" data-navigate="create">
+              ➕ บันทึกข้อมูล
+            </button>
+            <button class="pixel-btn pixel-btn-purple" data-navigate="items">
+              📦 คลังข้อมูล
+            </button>
+          </div>
+
+          <!-- Dashboard Stats Grid -->
+          <div class="stats-summary-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px;">
+            <div class="pixel-card" style="margin-bottom: 0; padding: 12px 8px; text-align: center;">
+              <div style="font-size: 18px; margin-bottom: 4px;">⚡</div>
+              <div style="font-family: var(--font-pixel); font-size: 14px; color: var(--orange-neon);" id="dashCountActive">2</div>
+              <div style="font-size: 10px; color: var(--text-muted);">กำลังทำ</div>
+            </div>
+            <div class="pixel-card" style="margin-bottom: 0; padding: 12px 8px; text-align: center;">
+              <div style="font-size: 18px; margin-bottom: 4px;">✅</div>
+              <div style="font-family: var(--font-pixel); font-size: 14px; color: var(--color-success);" id="dashCountCompleted">1</div>
+              <div style="font-size: 10px; color: var(--text-muted);">สำเร็จแล้ว</div>
+            </div>
+            <div class="pixel-card" style="margin-bottom: 0; padding: 12px 8px; text-align: center;">
+              <div style="font-size: 18px; margin-bottom: 4px;">📁</div>
+              <div style="font-family: var(--font-pixel); font-size: 14px; color: var(--purple-light);" id="dashCountTotal">5</div>
+              <div style="font-size: 10px; color: var(--text-muted);">ทั้งหมด</div>
+            </div>
+          </div>
+
+          <!-- Featured Items Section -->
+          <div style="margin-top: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+              <h3 style="font-family: var(--font-pixel); font-size: 10px; color: var(--orange-neon); display: flex; align-items: center; gap: 6px;">
+                <span>👾</span> รายการเด่น (FEATURED)
+              </h3>
+              <span style="font-size: 11px; color: var(--purple-light); cursor: pointer;" data-navigate="items">ดูทั้งหมด ➔</span>
+            </div>
+
+            <div id="featuredItemsContainer"><div class="pixel-card">
+      <div class="pixel-card-header">
+        <span class="pixel-card-title">
+          <span>👾</span>
+          <span>PX-101</span>
+        </span>
+        <div style="display: flex; gap: 4px;">
+          <span class="pixel-badge badge-orange">HIGH</span>
+          <span class="pixel-badge badge-orange">⚡ กำลังทำ</span>
+        </div>
+      </div>
+      <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text-main);">
+        เขียนเอกสารวิเคราะห์ UI/UX
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+        สรุปโครงสร้างหน้าจอ Pixel UI สำหรับแอปพลิเคชันมือถือ พร้อมกำหนด Color ...
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--pixel-border-light); padding-top: 8px;">
+        <span style="font-size: 11px; color: var(--purple-light);">
+          👤 เบญญาภา ไหมบุญแก้ว
+        </span>
+        <button class="pixel-btn pixel-btn-dark pixel-btn-sm view-detail-btn" data-id="PX-101">
+          รายละเอียด ➔
+        </button>
+      </div>
+    </div><div class="pixel-card">
+      <div class="pixel-card-header">
+        <span class="pixel-card-title">
+          <span>🎨</span>
+          <span>PX-102</span>
+        </span>
+        <div style="display: flex; gap: 4px;">
+          <span class="pixel-badge badge-dark">MEDIUM</span>
+          <span class="pixel-badge badge-green">✓ สำเร็จ</span>
+        </div>
+      </div>
+      <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text-main);">
+        ออกแบบ Pixel Sprite Icons
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+        สร้างชุดไอคอนแบบ 8-bit/16-bit ขนาด 24x24 และ 32x32 สำหรับปุ่ม Navigati...
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--pixel-border-light); padding-top: 8px;">
+        <span style="font-size: 11px; color: var(--purple-light);">
+          👤 ทีมอาร์ตเวิร์ก
+        </span>
+        <button class="pixel-btn pixel-btn-dark pixel-btn-sm view-detail-btn" data-id="PX-102">
+          รายละเอียด ➔
+        </button>
+      </div>
+    </div><div class="pixel-card">
+      <div class="pixel-card-header">
+        <span class="pixel-card-title">
+          <span>⚡</span>
+          <span>PX-103</span>
+        </span>
+        <div style="display: flex; gap: 4px;">
+          <span class="pixel-badge badge-red">CRITICAL</span>
+          <span class="pixel-badge badge-purple">⏳ รอทำ</span>
+        </div>
+      </div>
+      <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text-main);">
+        ทดสอบ Form Validation บนมือถือ
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+        ตรวจสอบการแจ้งเตือน Error State เมื่อกรอกข้อมูลผิดพลาด และการแสดงผลกล่...
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--pixel-border-light); padding-top: 8px;">
+        <span style="font-size: 11px; color: var(--purple-light);">
+          👤 เบญญาภา
+        </span>
+        <button class="pixel-btn pixel-btn-dark pixel-btn-sm view-detail-btn" data-id="PX-103">
+          รายละเอียด ➔
+        </button>
+      </div>
+    </div></div>
+          </div>
+
+        </section>
+
+        <!-- ==========================================
+             VIEW 2: ITEMS / CATALOG
+             ========================================== -->
+        <section id="view-items" class="view-section">
+          
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h2 style="font-family: var(--font-pixel); font-size: 11px; color: var(--orange-neon);">
+              📦 คลังข้อมูล (INVENTORY)
+            </h2>
+            <span class="pixel-badge badge-purple" id="itemsCountBadge">5 รายการ</span>
+          </div>
+
+          <!-- Live Search Bar -->
+          <div class="pixel-search-box">
+            <input type="text" id="itemSearchInput" class="pixel-input" placeholder="🔍 พิมพ์เพื่อค้นหาชื่อ, ผู้รับผิดชอบ...">
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="pixel-filter-pills">
+            <button class="pixel-pill active" data-filter="all">ทั้งหมด</button>
+            <button class="pixel-pill" data-filter="in-progress">กำลังทำ</button>
+            <button class="pixel-pill" data-filter="completed">สำเร็จแล้ว</button>
+            <button class="pixel-pill" data-filter="pending">รอทำ</button>
+          </div>
+
+          <!-- Items List Container -->
+          <div id="itemsListContainer" class="items-grid-layout"><div class="pixel-card">
+      <div class="pixel-card-header">
+        <span class="pixel-card-title">
+          <span>👾</span>
+          <span>PX-101</span>
+        </span>
+        <div style="display: flex; gap: 4px;">
+          <span class="pixel-badge badge-orange">HIGH</span>
+          <span class="pixel-badge badge-orange">⚡ กำลังทำ</span>
+        </div>
+      </div>
+      <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text-main);">
+        เขียนเอกสารวิเคราะห์ UI/UX
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+        สรุปโครงสร้างหน้าจอ Pixel UI สำหรับแอปพลิเคชันมือถือ พร้อมกำหนด Color ...
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--pixel-border-light); padding-top: 8px;">
+        <span style="font-size: 11px; color: var(--purple-light);">
+          👤 เบญญาภา ไหมบุญแก้ว
+        </span>
+        <button class="pixel-btn pixel-btn-dark pixel-btn-sm view-detail-btn" data-id="PX-101">
+          รายละเอียด ➔
+        </button>
+      </div>
+    </div><div class="pixel-card">
+      <div class="pixel-card-header">
+        <span class="pixel-card-title">
+          <span>🎨</span>
+          <span>PX-102</span>
+        </span>
+        <div style="display: flex; gap: 4px;">
+          <span class="pixel-badge badge-dark">MEDIUM</span>
+          <span class="pixel-badge badge-green">✓ สำเร็จ</span>
+        </div>
+      </div>
+      <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text-main);">
+        ออกแบบ Pixel Sprite Icons
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+        สร้างชุดไอคอนแบบ 8-bit/16-bit ขนาด 24x24 และ 32x32 สำหรับปุ่ม Navigati...
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--pixel-border-light); padding-top: 8px;">
+        <span style="font-size: 11px; color: var(--purple-light);">
+          👤 ทีมอาร์ตเวิร์ก
+        </span>
+        <button class="pixel-btn pixel-btn-dark pixel-btn-sm view-detail-btn" data-id="PX-102">
+          รายละเอียด ➔
+        </button>
+      </div>
+    </div><div class="pixel-card">
+      <div class="pixel-card-header">
+        <span class="pixel-card-title">
+          <span>⚡</span>
+          <span>PX-103</span>
+        </span>
+        <div style="display: flex; gap: 4px;">
+          <span class="pixel-badge badge-red">CRITICAL</span>
+          <span class="pixel-badge badge-purple">⏳ รอทำ</span>
+        </div>
+      </div>
+      <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text-main);">
+        ทดสอบ Form Validation บนมือถือ
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+        ตรวจสอบการแจ้งเตือน Error State เมื่อกรอกข้อมูลผิดพลาด และการแสดงผลกล่...
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--pixel-border-light); padding-top: 8px;">
+        <span style="font-size: 11px; color: var(--purple-light);">
+          👤 เบญญาภา
+        </span>
+        <button class="pixel-btn pixel-btn-dark pixel-btn-sm view-detail-btn" data-id="PX-103">
+          รายละเอียด ➔
+        </button>
+      </div>
+    </div><div class="pixel-card">
+      <div class="pixel-card-header">
+        <span class="pixel-card-title">
+          <span>🕹️</span>
+          <span>PX-104</span>
+        </span>
+        <div style="display: flex; gap: 4px;">
+          <span class="pixel-badge badge-dark">LOW</span>
+          <span class="pixel-badge badge-orange">⚡ กำลังทำ</span>
+        </div>
+      </div>
+      <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text-main);">
+        ปรับแต่ง CSS Animation 8-bit
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+        เพิ่ม Transition และ Pulse Glow Effect ให้กับการ์ดและปุ่มกดเพื่อความสว...
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--pixel-border-light); padding-top: 8px;">
+        <span style="font-size: 11px; color: var(--purple-light);">
+          👤 Frontend Dev
+        </span>
+        <button class="pixel-btn pixel-btn-dark pixel-btn-sm view-detail-btn" data-id="PX-104">
+          รายละเอียด ➔
+        </button>
+      </div>
+    </div><div class="pixel-card">
+      <div class="pixel-card-header">
+        <span class="pixel-card-title">
+          <span>📱</span>
+          <span>PX-105</span>
+        </span>
+        <div style="display: flex; gap: 4px;">
+          <span class="pixel-badge badge-orange">HIGH</span>
+          <span class="pixel-badge badge-purple">⏳ รอทำ</span>
+        </div>
+      </div>
+      <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px; color: var(--text-main);">
+        ตรวจสอบการรองรับ Responsive
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
+        ทดสอบการแสดงผลบนหน้าจอขนาด 360px, 390px (iPhone 14) และแท็บเล็ต 768px
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--pixel-border-light); padding-top: 8px;">
+        <span style="font-size: 11px; color: var(--purple-light);">
+          👤 QA Team
+        </span>
+        <button class="pixel-btn pixel-btn-dark pixel-btn-sm view-detail-btn" data-id="PX-105">
+          รายละเอียด ➔
+        </button>
+      </div>
+    </div></div>
+
+        </section>
+
+        <!-- ==========================================
+             VIEW 3: CREATE / FORM ENTRY
+             ========================================== -->
+        <section id="view-create" class="view-section">
+          
+          <div class="pixel-card pixel-card-glow-orange">
+            <div class="pixel-card-header">
+              <span class="pixel-card-title">
+                <span>📝</span> แบบฟอร์มบันทึกรายการใหม่
+              </span>
+              <span class="pixel-badge badge-orange">VALIDATION</span>
+            </div>
+
+            <!-- Form Notice -->
+            <div style="background: rgba(157, 78, 221, 0.12); border: 2px solid var(--purple-dark); padding: 8px 12px; margin-bottom: 16px; font-size: 12px; color: var(--purple-light); display: flex; gap: 8px;">
+              <span>ℹ️</span>
+              <span>ระบบมีการตรวจสอบความถูกต้องของข้อมูล (Form Validation) แบบ Real-time ตามเงื่อนไข</span>
+            </div>
+
+            <form id="createItemForm" novalidate="">
+              
+              <!-- Field 1: Title -->
+              <div class="form-group" data-field="title">
+                <label class="form-label" for="inputTitle">
+                  <span>ชื่อรายการ / ภารกิจ <span class="req-star">*</span></span>
+                  <span class="char-counter" id="titleCharCount">0/60</span>
+                </label>
+                <input type="text" id="inputTitle" class="pixel-input" placeholder="เช่น ออกแบบหน้าจอมือถือ Pixel UI" maxlength="60" required="">
+                <div class="validation-msg"></div>
+              </div>
+
+              <!-- Field 2: Category -->
+              <div class="form-group" data-field="category">
+                <label class="form-label" for="inputCategory">
+                  <span>หมวดหมู่ <span class="req-star">*</span></span>
+                </label>
+                <select id="inputCategory" class="pixel-select" required="">
+                  <option value="">-- กรุณาเลือกหมวดหมู่ --</option>
+                  <option value="งานออกแบบ">🎨 งานออกแบบ (UI/UX)</option>
+                  <option value="งานพัฒนา">💻 งานพัฒนา (Frontend Dev)</option>
+                  <option value="ทดสอบระบบ">🧪 ทดสอบระบบ (QA &amp; Validation)</option>
+                  <option value="กราฟิก">👾 กราฟิกและภาพประกอบ (Pixel Art)</option>
+                  <option value="เอกสาร">📄 จัดทำเอกสารรายงาน (Docs)</option>
+                </select>
+                <div class="validation-msg"></div>
+              </div>
+
+              <!-- Field 3: Owner -->
+              <div class="form-group" data-field="owner">
+                <label class="form-label" for="inputOwner">
+                  <span>ผู้รับผิดชอบ <span class="req-star">*</span></span>
+                </label>
+                <input type="text" id="inputOwner" class="pixel-input" placeholder="เช่น เบญญาภา ไหมบุญแก้ว" required="">
+                <div class="validation-msg"></div>
+              </div>
+
+              <!-- Field 4: Contact -->
+              <div class="form-group" data-field="contact">
+                <label class="form-label" for="inputContact">
+                  <span>อีเมล หรือ เบอร์โทรศัพท์ <span class="req-star">*</span></span>
+                </label>
+                <input type="text" id="inputContact" class="pixel-input" placeholder="เช่น benyabha@example.com หรือ 081-234-5678" required="">
+                <div class="validation-msg"></div>
+              </div>
+
+              <!-- Field 5: Priority -->
+              <div class="form-group" data-field="priority">
+                <label class="form-label">
+                  <span>ระดับความสำคัญ <span class="req-star">*</span></span>
+                </label>
+                <div class="pixel-radio-group">
+                  <label class="pixel-radio-label selected">
+                    <input type="radio" name="priority" value="medium" checked="">
+                    <span>⚡ Medium</span>
+                  </label>
+                  <label class="pixel-radio-label">
+                    <input type="radio" name="priority" value="high">
+                    <span>🔥 High</span>
+                  </label>
+                  <label class="pixel-radio-label">
+                    <input type="radio" name="priority" value="critical">
+                    <span>💀 Critical</span>
+                  </label>
+                  <label class="pixel-radio-label">
+                    <input type="radio" name="priority" value="low">
+                    <span>🌱 Low</span>
+                  </label>
+                </div>
+                <div class="validation-msg"></div>
+              </div>
+
+              <!-- Field 6: Due Date -->
+              <div class="form-group" data-field="dueDate">
+                <label class="form-label" for="inputDueDate">
+                  <span>กำหนดเวลาแล้วเสร็จ <span class="req-star">*</span></span>
+                </label>
+                <input type="date" id="inputDueDate" class="pixel-input" required="">
+                <div class="validation-msg"></div>
+              </div>
+
+              <!-- Field 7: Description -->
+              <div class="form-group" data-field="desc">
+                <label class="form-label" for="inputDesc">
+                  <span>รายละเอียดเพิ่มเติม <span class="req-star">*</span></span>
+                  <span class="char-counter" id="descCharCount">0/250</span>
+                </label>
+                <textarea id="inputDesc" class="pixel-textarea" placeholder="อธิบายรายละเอียดเนื้องานอย่างน้อย 10 ตัวอักษร..." maxlength="250" required=""></textarea>
+                <div class="validation-msg"></div>
+              </div>
+
+              <!-- Form Buttons -->
+              <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="button" id="resetFormBtn" class="pixel-btn pixel-btn-dark" style="flex: 1;">
+                  🔄 ล้างฟอร์ม
+                </button>
+                <button type="submit" id="submitFormBtn" class="pixel-btn pixel-btn-orange" style="flex: 2;">
+                  🚀 ตรวจสอบและบันทึก
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+        </section>
+
+        <!-- ==========================================
+             VIEW 4: STATS & LOGS
+             ========================================== -->
+        <section id="view-stats" class="view-section">
+          
+          <h2 style="font-family: var(--font-pixel); font-size: 11px; color: var(--orange-neon); margin-bottom: 12px;">
+            📊 สถิติและประวัติ (STATS &amp; LOGS)
+          </h2>
+
+          <!-- Success Rate Card -->
+          <div class="pixel-card">
+            <div class="pixel-card-header">
+              <span class="pixel-card-title"><span>📈</span> อัตราความสำเร็จของระบบ</span>
+              <span class="pixel-badge badge-green" id="statSuccessRate">20%</span>
+            </div>
+            <div class="pixel-meter-bar">
+              <div class="pixel-meter-fill" id="statRateBar" style="width: 20%;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+              <span>กำลังทำ: <strong style="color: var(--orange-bright);" id="statActiveCount">2</strong></span>
+              <span>สำเร็จแล้ว: <strong style="color: var(--color-success);" id="statCompletedCount">1</strong></span>
+              <span>รอทำ: <strong style="color: var(--purple-light);" id="statPendingCount">2</strong></span>
+            </div>
+          </div>
+
+          <!-- Color Tokens Palette Reference Card -->
+          <div class="pixel-card">
+            <div class="pixel-card-header">
+              <span class="pixel-card-title"><span>🎨</span> ชุดสี PIXEL THEME</span>
+              <span class="pixel-badge badge-orange">PALETTE</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 10px;">
+              <div style="background: #0c0a14; border: 2px solid var(--pixel-border); padding: 8px; box-shadow: 2px 2px 0 #000;">
+                <div style="color: #fff; font-weight: bold;">DARK BG</div>
+                <div style="color: var(--text-muted);">#0c0a14</div>
+              </div>
+              <div style="background: #ff6b00; border: 2px solid var(--pixel-border); padding: 8px; box-shadow: 2px 2px 0 #000;">
+                <div style="color: #000; font-weight: bold;">ORANGE</div>
+                <div style="color: #000;">#ff6b00</div>
+              </div>
+              <div style="background: #9d4edd; border: 2px solid var(--pixel-border); padding: 8px; box-shadow: 2px 2px 0 #000;">
+                <div style="color: #fff; font-weight: bold;">PURPLE</div>
+                <div style="color: #fff;">#9d4edd</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Logs Card -->
+          <div class="pixel-card">
+            <div class="pixel-card-header">
+              <span class="pixel-card-title"><span>📜</span> บันทึกกิจกรรมระบบ (ACTIVITY LOG)</span>
+              <span class="pixel-badge badge-dark">LIVE</span>
+            </div>
+            <div id="activityLogsContainer"><div style="display: flex; justify-content: space-between; padding: 8px 0px; border-bottom: 1px dashed var(--pixel-border-light); font-size: 12px;">
+          <span style="color: var(--text-main);">🎮 เข้าสู่ระบบในโหมด Offline Demo</span>
+          <span style="color: var(--text-muted); font-size: 10px; font-family: var(--font-pixel);">10 นาทีที่แล้ว</span>
+        </div><div style="display: flex; justify-content: space-between; padding: 8px 0px; border-bottom: 1px dashed var(--pixel-border-light); font-size: 12px;">
+          <span style="color: var(--text-main);">🎮 โหลดชุดสี Pixel Theme (ดำ-ส้ม-ม่วง) สำเร็จ</span>
+          <span style="color: var(--text-muted); font-size: 10px; font-family: var(--font-pixel);">25 นาทีที่แล้ว</span>
+        </div><div style="display: flex; justify-content: space-between; padding: 8px 0px; border-bottom: 1px dashed var(--pixel-border-light); font-size: 12px;">
+          <span style="color: var(--text-main);">🎮 เตรียมระบบ Form Validation ประจำฟอร์ม</span>
+          <span style="color: var(--text-muted); font-size: 10px; font-family: var(--font-pixel);">1 ชั่วโมงที่แล้ว</span>
+        </div><div style="display: flex; justify-content: space-between; padding: 8px 0px; border-bottom: 1px dashed var(--pixel-border-light); font-size: 12px;">
+          <span style="color: var(--text-main);">🎮 เพิ่มรายการ 'เขียนเอกสารวิเคราะห์ UI/UX' ลงคลังจำลอง</span>
+          <span style="color: var(--text-muted); font-size: 10px; font-family: var(--font-pixel);">เมื่อวานนี้</span>
+        </div></div>
+          </div>
+
+        </section>
+
+        <!-- ==========================================
+             VIEW 5: PROFILE & SETTINGS
+             ========================================== -->
+        <section id="view-profile" class="view-section">
+          
+          <h2 style="font-family: var(--font-pixel); font-size: 11px; color: var(--orange-neon); margin-bottom: 12px;">
+            ⚙️ ข้อมูลผู้ใช้ &amp; การตั้งค่า (PROFILE)
+          </h2>
+
+          <div class="pixel-card pixel-card-glow-purple">
+            <div style="text-align: center; padding: 12px 0;">
+              <div style="width: 72px; height: 72px; background: linear-gradient(135deg, var(--orange-neon) 0%, var(--purple-neon) 100%); border: 4px solid var(--pixel-border); box-shadow: 4px 4px 0 var(--pixel-border); margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 38px; animation: pixelBounce 2s infinite ease-in-out;">
+                🦊
+              </div>
+              <h3 style="font-family: var(--font-pixel); font-size: 12px; color: var(--orange-light); margin-bottom: 4px;" id="profName">เบญญาภา (Benyabha)</h3>
+              <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;" id="profStudentId">17-Nakhon-Vocational</p>
+              <div style="display: flex; justify-content: center; gap: 6px;">
+                <span class="pixel-badge badge-orange" id="profLevel">LVL 18</span>
+                <span class="pixel-badge badge-purple" id="profReputation">S-Rank Creator</span>
+              </div>
+            </div>
+
+            <div style="border-top: 2px dashed var(--pixel-border-light); padding-top: 12px; font-size: 12px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                <span style="color: var(--text-muted);">เหรียญสะสม (Coins):</span>
+                <strong style="color: var(--orange-bright);" id="profCoins">480 Gold Coins</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                <span style="color: var(--text-muted);">สไตล์ดีไซน์:</span>
+                <strong style="color: var(--purple-light);">Pixel UI (ดำ-ส้ม-ม่วง)</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted);">สถานะระบบ:</span>
+                <strong style="color: var(--color-success);">Frontend Client Ready</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings & Actions Card -->
+          <div class="pixel-card">
+            <div class="pixel-card-header">
+              <span class="pixel-card-title"><span>🛠️</span> ตัวจัดการระบบจำลอง</span>
+            </div>
+            
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.5;">
+              คุณสามารถรีเซ็ตข้อมูลจำลอง (Mock Items &amp; User State) ใน LocalStorage กลับเป็นค่าเริ่มต้นเพื่อทดสอบซ้ำได้ตลอดเวลา
+            </p>
+
+            <button id="resetAllMockDataBtn" class="pixel-btn pixel-btn-dark pixel-btn-block">
+              🗑️ รีเซ็ตข้อมูลจำลองทั้งหมด
+            </button>
+          </div>
+
+        </section>
+
+      </main>
+
+      <!-- Bottom Pixel Navigation Bar -->
+      <nav class="pixel-bottom-nav">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">หน้าแรก</span>
+        </button>
+        <button class="nav-item" data-view="items">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label">คลังข้อมูล</span>
+        </button>
+        <button class="nav-item" data-view="create">
+          <span class="nav-icon">➕</span>
+          <span class="nav-label">บันทึก</span>
+        </button>
+        <button class="nav-item" data-view="stats">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">สถิติ</span>
+        </button>
+        <button class="nav-item" data-view="profile">
+          <span class="nav-icon">👤</span>
+          <span class="nav-label">โปรไฟล์</span>
+        </button>
+      </nav>
+
+    </div><!-- End mobile-device-shell -->
+
+  </div><!-- End desktop-wrapper -->
+
+  <!-- ==========================================
+       MODAL 1: DEMO SIMULATION WARNING MODAL
+       STRICT REQUIREMENT: ห้ามแสดงว่าบันทึกสำเร็จจริงหากไม่มี Backend
+       ========================================== -->
+  <div id="demoModal" class="pixel-modal-backdrop">
+    <div class="pixel-dialog-box alert-orange">
+      <div class="dialog-header">
+        <span class="dialog-title">
+          <span>⚠️</span> [DEMO MODE / จำลอง]
+        </span>
+        <button id="closeDemoModalBtn" class="dialog-close-btn">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <span class="pixel-badge badge-green">✓ VALIDATION PASSED</span>
+          <span class="pixel-badge badge-orange">NO BACKEND</span>
+        </div>
+
+        <p style="margin-bottom: 8px; font-weight: 500;">
+          ระบบได้ตรวจสอบความถูกต้องของข้อมูล (Form Validation) ครบถ้วนแล้ว!
+        </p>
+
+        <!-- Explicit Warning Banner -->
+        <div class="demo-warning-banner">
+          <span style="font-size: 18px;">🛑</span>
+          <div>
+            <strong>คำเตือนข้อกำหนด:</strong><br>
+            ยังไม่มีการบันทึกข้อมูลลงฐานข้อมูลจริง (Database/PHP) เนื่องจากระบบอยู่ในขั้นพัฒนา Frontend Client-only
+          </div>
+        </div>
+
+        <!-- Preview of Validated Data -->
+        <div style="background: #0d0a18; border: 2px solid var(--purple-dark); padding: 8px 10px; font-size: 11px; margin-top: 10px;">
+          <div style="color: var(--text-muted); margin-bottom: 4px;">สรุปข้อมูลที่ผ่านการตรวจสอบ:</div>
+          <div style="color: var(--orange-light);"><strong>ชื่อ:</strong> <span id="demoPreviewTitle">-</span></div>
+          <div style="color: var(--purple-light);"><strong>หมวด:</strong> <span id="demoPreviewCategory">-</span></div>
+          <div style="color: #fff;"><strong>ผู้รับผิดชอบ:</strong> <span id="demoPreviewOwner">-</span></div>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="ackDemoModalBtn" class="pixel-btn pixel-btn-orange pixel-btn-block">
+          รับทราบ / ดูข้อมูลในคลัง (Demo) ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: ITEM DETAIL MODAL
+       ========================================== -->
+  <div id="itemDetailModal" class="pixel-modal-backdrop">
+    <div class="pixel-dialog-box">
+      <div class="dialog-header">
+        <span class="dialog-title" id="detailModalId">
+          <span>👾</span> รายละเอียด
+        </span>
+        <button id="closeDetailModalBtn" class="dialog-close-btn">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <h3 id="detailModalTitle" style="font-size: 16px; color: var(--orange-light); margin-bottom: 8px;">-</h3>
+        
+        <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+          <span class="pixel-badge badge-purple" id="detailModalCategory">-</span>
+          <span class="pixel-badge badge-orange" id="detailModalPriority">-</span>
+          <span class="pixel-badge badge-green" id="detailModalXp">+100 XP</span>
+        </div>
+
+        <div style="background: #0e0b1c; border: 2px solid var(--pixel-border); padding: 10px; font-size: 12px; margin-bottom: 12px; line-height: 1.5;">
+          <div style="color: var(--text-muted); margin-bottom: 4px;">รายละเอียด:</div>
+          <div id="detailModalDesc" style="color: var(--text-main);">-</div>
+        </div>
+
+        <div style="font-size: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <div>
+            <span style="color: var(--text-muted);">ผู้รับผิดชอบ:</span><br>
+            <strong id="detailModalOwner" style="color: var(--text-main);">-</strong>
+          </div>
+          <div>
+            <span style="color: var(--text-muted);">การติดต่อ:</span><br>
+            <strong id="detailModalContact" style="color: var(--purple-light);">-</strong>
+          </div>
+          <div>
+            <span style="color: var(--text-muted);">กำหนดเวลา:</span><br>
+            <strong id="detailModalDueDate" style="color: var(--orange-light);">-</strong>
+          </div>
+          <div>
+            <span style="color: var(--text-muted);">สถานะ:</span><br>
+            <strong id="detailModalStatus" style="color: var(--color-success);">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="pixel-btn pixel-btn-dark pixel-btn-block" onclick="document.getElementById('itemDetailModal').classList.remove('active-modal')">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="./index_files/mockData.js"></script>
+  <script src="./index_files/audio.js"></script>
+  <script src="./index_files/validation.js"></script>
+  <script src="./index_files/app.js"></script>
+
+
+</body></html>

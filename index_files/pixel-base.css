@@ -1,0 +1,318 @@
+/* ==========================================================================
+   PIXEL UI THEME - BASE & VARIABLES
+   Palette: Dark Cyber (#0c0a14), Neon Orange (#ff6b00), Electric Purple (#9d4edd)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Kanit:wght@300;400;500;600;700&family=Silkscreen:wght@400;700&display=swap');
+
+:root {
+  /* Color Palette */
+  --bg-dark: #0c0a14;
+  --bg-card: #161224;
+  --bg-card-hover: #1f1933;
+  --bg-surface: #221b38;
+  
+  /* Primary Orange Accents */
+  --orange-neon: #ff6b00;
+  --orange-bright: #ff8c1a;
+  --orange-light: #ffaa4d;
+  --orange-dark: #b84a00;
+  --orange-glow: rgba(255, 107, 0, 0.45);
+  
+  /* Primary Purple Accents */
+  --purple-neon: #9d4edd;
+  --purple-bright: #b5179e;
+  --purple-light: #c77dff;
+  --purple-dark: #5a189a;
+  --purple-glow: rgba(157, 78, 221, 0.45);
+
+  /* Status & Neutral Colors */
+  --text-main: #f0edff;
+  --text-muted: #9f96c0;
+  --text-dark: #0c0a14;
+  --pixel-border: #000000;
+  --pixel-border-light: #3d345c;
+  
+  --color-success: #00f076;
+  --color-error: #ff3366;
+  --color-warning: #ffcc00;
+  --color-info: #00d2ff;
+
+  /* Typography */
+  --font-pixel: 'Press Start 2P', 'Silkscreen', monospace;
+  --font-body: 'Kanit', sans-serif;
+  
+  /* Pixel Shadows */
+  --pixel-shadow-sm: 2px 2px 0 var(--pixel-border);
+  --pixel-shadow: 4px 4px 0 var(--pixel-border);
+  --pixel-shadow-lg: 6px 6px 0 var(--pixel-border);
+  --pixel-shadow-orange: 4px 4px 0 var(--orange-dark);
+  --pixel-shadow-purple: 4px 4px 0 var(--purple-dark);
+
+  /* Sizes */
+  --app-max-width: 440px;
+  --header-height: 64px;
+  --nav-height: 72px;
+}
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Background Animated Grid & Scanlines */
+body {
+  background-image: 
+    linear-gradient(rgba(157, 78, 221, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 107, 0, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center center;
+  position: relative;
+}
+
+/* CRT Scanline Overlay Effect */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.35;
+}
+
+/* Desktop App Container Simulator */
+.desktop-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 10px;
+}
+
+/* Mobile Frame Shell */
+.mobile-device-shell {
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: 92vh;
+  max-height: 880px;
+  background-color: var(--bg-card);
+  border: 4px solid var(--pixel-border);
+  border-radius: 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 
+    0 0 0 4px var(--purple-neon),
+    0 0 0 8px var(--pixel-border),
+    0 20px 45px rgba(0, 0, 0, 0.8),
+    0 0 35px var(--purple-glow),
+    0 0 65px var(--orange-glow);
+  transition: all 0.3s ease;
+}
+
+/* Device Fullscreen Mode toggle on Desktop */
+.mobile-device-shell.fullscreen-mode {
+  max-width: 1000px;
+  height: 95vh;
+  max-height: none;
+  border-radius: 16px;
+}
+
+/* Mobile Status Bar (Simulated Battery / Time / Signal) */
+.mobile-status-bar {
+  height: 28px;
+  background: rgba(12, 10, 20, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--pixel-border);
+  z-index: 50;
+  user-select: none;
+}
+
+.status-time {
+  color: var(--orange-neon);
+  font-weight: bold;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-battery {
+  display: inline-block;
+  width: 18px;
+  height: 10px;
+  border: 2px solid var(--purple-light);
+  padding: 1px;
+  position: relative;
+}
+
+.status-battery::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 2px;
+  width: 2px;
+  height: 4px;
+  background: var(--purple-light);
+}
+
+.status-battery-fill {
+  width: 80%;
+  height: 100%;
+  background: var(--color-success);
+}
+
+/* App Header */
+.app-header {
+  height: var(--header-height);
+  background: linear-gradient(180deg, #1f1738 0%, #151125 100%);
+  border-bottom: 4px solid var(--pixel-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 40;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo-icon {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, var(--orange-neon) 0%, var(--purple-neon) 100%);
+  border: 2px solid var(--pixel-border);
+  box-shadow: 2px 2px 0 var(--pixel-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: #fff;
+  animation: pulse-border 2s infinite ease-in-out;
+}
+
+.header-title-box h1 {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--orange-neon);
+  letter-spacing: 0.5px;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.header-title-box p {
+  font-size: 11px;
+  color: var(--purple-light);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Main Content Area */
+.app-main-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  padding-bottom: 84px; /* Space for bottom nav */
+  scroll-behavior: smooth;
+}
+
+/* Custom Pixel Scrollbar */
+.app-main-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+.app-main-viewport::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+  border-left: 2px solid var(--pixel-border);
+}
+.app-main-viewport::-webkit-scrollbar-thumb {
+  background: var(--purple-dark);
+  border: 2px solid var(--pixel-border);
+}
+.app-main-viewport::-webkit-scrollbar-thumb:hover {
+  background: var(--orange-neon);
+}
+
+/* View Section (Pages) */
+.view-section {
+  display: none;
+  padding: 16px;
+  animation: pixelFadeIn 0.25s steps(4) forwards;
+}
+
+.view-section.active-view {
+  display: block;
+}
+
+/* Animations */
+@keyframes pixelFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    box-shadow: 2px 2px 0 var(--pixel-border), 0 0 10px var(--orange-glow);
+  }
+  50% {
+    box-shadow: 2px 2px 0 var(--pixel-border), 0 0 15px var(--purple-glow);
+  }
+}
+
+@keyframes pixelBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px var(--orange-neon)); }
+  50% { filter: drop-shadow(0 0 9px var(--purple-light)); }
+}
+
+@keyframes coinSpin {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(0.15); }
+  100% { transform: scaleX(1); }
+}
